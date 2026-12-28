@@ -40,7 +40,9 @@ class Picture:
         """
         try:
             rekognition_handler = RekognitionHandler(self.aws_config)
-            if content_prediction := rekognition_handler.get_picture_content(self.picture_bytes):
+            if content_prediction := rekognition_handler.get_picture_content(
+                self.compress_image(max_size_bytes=5_242_880, max_dimension=10_000)
+            ):
                 return content_prediction
         except Exception as e:
             logger.error(f"Failed to get picture content: {e}")
